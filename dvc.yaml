@@ -1,0 +1,42 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - data/raw/data.csv
+    - params.yaml
+    - src/preprocess.py
+    outs:
+    - data/processed/test.csv
+    - data/processed/train.csv
+  train:
+    cmd: python src/train.py
+    deps:
+    - data/processed/train.csv
+    - params.yaml
+    - src/train.py
+    outs:
+    - model.pkl
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - data/processed/test.csv
+    - model.pkl
+    - src/evaluate.py
+    metrics:
+    - metrics.json
+  feature_importance:
+    cmd: python src/feature_importance.py
+    deps:
+    - data/processed/train.csv
+    - model.pkl
+    - src/feature_importance.py
+    outs:
+    - feature_importance.csv
+  error_analysis:
+    cmd: python src/error_analysis.py
+    deps:
+    - data/processed/test.csv
+    - model.pkl
+    - src/error_analysis.py
+    outs:
+    - confusion_matrix.png
